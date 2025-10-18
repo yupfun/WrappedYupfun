@@ -1,0 +1,47 @@
+# General
+.DS_Store
+*.log
+*.env
+.vscode/
+.idea/
+node_modules/
+dist/
+build/
+coverage/
+*.bak
+*.tmp
+
+# Dependency directories
+jspm_packages/
+bower_components/
+
+# Environment files
+.env
+.env.local
+.env*.local
+
+# EVM chains
+chains/evm/artifacts/
+chains/evm/cache/
+chains/evm/typechain-types/
+chains/evm/coverage/
+evm/
+
+# Aptos
+chains/aptos/build/
+chains/aptos/.move/
+chains/aptos/.aptos/
+
+# Sui
+chains/sui/build/
+chains/sui/.sui/
+
+# Rust/Injective
+**/target/
+**/Cargo.lock
+*.rs.bk
+
+# Editor files
+*.swp
+*.swo
+*~

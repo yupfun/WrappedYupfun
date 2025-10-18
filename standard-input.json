@@ -1,0 +1,25 @@
+{
+  "language": "Solidity",
+  "sources": {
+    "WrappedYUPFUN.sol": {
+      "content": "\n// SPDX-License-Identifier: MIT\npragma solidity ^0.8.19;\n\nimport \"@openzeppelin/contracts/token/ERC20/ERC20.sol\";\nimport \"@openzeppelin/contracts/access/AccessControl.sol\";\n\ncontract WrappedYUPFUN is ERC20, AccessControl {\n    bytes32 public constant BRIDGE_ROLE = keccak256(\"BRIDGE_ROLE\");\n\n    uint8 private constant DECIMALS = 6;\n\n    constructor(address bridgeOperator) ERC20(\"YUPFUN Token\", \"YUPFUN\") {\n        _grantRole(DEFAULT_ADMIN_ROLE, msg.sender);\n        _grantRole(BRIDGE_ROLE, bridgeOperator);\n    }\n\n    function decimals() public view virtual override returns (uint8) {\n        return DECIMALS;\n    }\n\n    function mint(address to, uint256 amount) external onlyRole(BRIDGE_ROLE) {\n        _mint(to, amount);\n    }\n\n    function burn(uint256 amount) external {\n        _burn(msg.sender, amount);\n    }\n}\n"
+    }
+  },
+  "settings": {
+    "optimizer": {
+      "enabled": true,
+      "runs": 200
+    },
+    "outputSelection": {
+      "*": {
+        "*": [
+          "abi",
+          "evm.bytecode",
+          "evm.deployedBytecode",
+          "evm.methodIdentifiers",
+          "metadata"
+        ]
+      }
+    }
+  }
+}
